@@ -1,3 +1,3 @@
-- [ ] Finish the five-destination navigation consolidation and preserve legacy links with redirects.
+- [ ] Audit existing routes; preserve useful support pages, forms and CMS-backed pages, redirecting only obsolete URLs.
 - [ ] Refine the public inner pages using the supplied visual direction; keep the homepage unchanged.
 - [ ] Post new submissions to Slack — BLOCKED: needs a Slack connection linked in Connectors.

@@ -7,9 +7,9 @@ Finish the existing five-destination navigation migration and refine the public 
 ## Work
 
 1. **Complete route compatibility**
-   - Keep Home, Our School, Admissions, Parents, and Contact as the five primary destinations.
-   - Redirect legacy Our School, Learning, Admissions, Parents, and Contact URLs to the matching section anchors or retained support pages.
-   - Preserve useful support pages and existing links, forms, and CMS records.
+   - Audit the actual route tree before changing it; keep Home, Our School, Admissions, Parents, and Contact as the five primary destinations.
+   - Distinguish obsolete duplicate URLs from useful support pages. Keep useful pages, forms, and CMS-backed pages accessible; redirect only obsolete URLs to the matching section anchors or retained pages.
+   - Preserve useful route content, existing links, forms, and CMS records.
 
 2. **Refine inner-page presentation**
    - Build on the existing shared page renderer and page-hero patterns, scoped to inner pages so global styles and the homepage are unaffected.
@@ -23,8 +23,8 @@ Finish the existing five-destination navigation migration and refine the public 
    - Do not add Phase Two/Three features or fabricate school facts.
 
 4. **Validate**
-   - Inspect the homepage and key inner pages at desktop and mobile sizes; verify the homepage remains visually unchanged.
-   - Check legacy redirects, section anchors, image loading, forms, CMS image-field wiring, responsive layout, and current build diagnostics.
+   - Compare desktop and mobile homepage captures from before and after the inner-page work; verify its appearance and behavior remain unchanged.
+   - Check the route audit, only-needed redirects, section anchors, image loading, forms, CMS image-field wiring, responsive layout, and current build diagnostics.
 
 ## Technical notes
 
