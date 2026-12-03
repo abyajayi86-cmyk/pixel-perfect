@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { pageContent } from "@/content/pages";
+import { pageContent, pageRouteViews } from "@/content/pages";
 import { siteOrigin } from "@/lib/site-config";
 
 /**
@@ -148,6 +148,7 @@ function pageSchema(mode: CmsEntryMode) {
     sections: z
       .array(
         z.object({
+          id: z.string().max(80).regex(/^[a-z0-9][a-z0-9-]*$/).optional(),
           heading: z.string().max(200),
           body: z.array(z.string().max(4000)).max(40),
           list: z.array(z.string().max(300)).max(60).optional(),
@@ -166,7 +167,7 @@ function pagePath(key: string): string | null {
 export function isKnownCmsKey(key: string): boolean {
   if (key === "site" || key === "home" || key === "hero") return true;
   const path = pagePath(key);
-  return path !== null && Object.prototype.hasOwnProperty.call(pageContent, path);
+  return path !== null && (Object.prototype.hasOwnProperty.call(pageContent, path) || Object.prototype.hasOwnProperty.call(pageRouteViews, path));
 }
 
 /** Validates one entry. Throws a ZodError when the payload is not acceptable.
@@ -188,7 +189,7 @@ function parseCmsEntry(key: string, data: unknown, mode: CmsEntryMode): unknown 
   }
   const path = pagePath(key);
   if (path === null) throw new Error("Unknown content key.");
-  if (mode === "write" && !Object.prototype.hasOwnProperty.call(pageContent, path))
+  if (mode === "write" && !Object.prototype.hasOwnProperty.call(pageContent, path) && !Object.prototype.hasOwnProperty.call(pageRouteViews, path))
     throw new Error("Unknown page.");
   return pageSchema(mode).parse(data);
 }

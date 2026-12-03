@@ -2,7 +2,13 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getCmsEntries } from "./cms.functions";
 import { siteConfig } from "./site-config";
 import { heroSlides, type HeroSlide } from "@/content/hero-slides";
-import { pageContent, type PageContent, type PageSection } from "@/content/pages";
+import {
+  pageContent,
+  pageRouteViews,
+  resolvePageRouteView,
+  type PageContent,
+  type PageSection,
+} from "@/content/pages";
 
 /**
  * Website content editor (CMS) layer.
@@ -69,14 +75,26 @@ export function useHeroSlides(): HeroSlide[] {
 }
 
 export function mergePage(cms: Record<string, unknown>, path: string): PageContent | undefined {
-  const base = pageContent[path];
+  const routeView = pageRouteViews[path];
+  const contentPath = pageContent[path] ? path : routeView?.contentPath;
+  if (!contentPath) return undefined;
+  const base = pageContent[contentPath];
   if (!base) return undefined;
-  const o = (cms[`page:${path}`] ?? {}) as PageOverride;
-  return { ...base, ...o };
+  const inherited = (cms[`page:${contentPath}`] ?? {}) as PageOverride;
+  const direct = (path === contentPath ? {} : cms[`page:${path}`] ?? {}) as PageOverride;
+  return {
+    ...base,
+    ...inherited,
+    ...direct,
+    cmsTitleOverride: typeof direct.title === "string",
+    cmsIntroOverride: typeof direct.intro === "string",
+    cmsSectionsDirect: Array.isArray(direct.sections),
+  };
 }
 
 export function usePageContent(path: string): PageContent | undefined {
-  return mergePage(useCms(), path);
+  const page = mergePage(useCms(), path);
+  return page ? resolvePageRouteView(path, page) : undefined;
 }
 
 export const defaultHome: Omit<HomeContent, "image"> = {

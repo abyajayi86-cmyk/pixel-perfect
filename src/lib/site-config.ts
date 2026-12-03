@@ -224,8 +224,15 @@ export const footerLegalLinks: NavLink[] = [
 
 /** Returns the nav section a path belongs to, or undefined for utility pages. */
 export function findNavSection(path: string): NavSection | undefined {
-  return (
+  const direct =
     mainNav.find((section) => section.children?.some((child) => child.to === path)) ??
-    mainNav.find((section) => section.to !== "/" && path.startsWith(`${section.to}/`))
-  );
+    mainNav.find((section) => section.to !== "/" && path.startsWith(`${section.to}/`));
+  if (direct) return direct;
+  if (path === "/learning" || path.startsWith("/learning/")) {
+    return mainNav.find((section) => section.to === "/our-school");
+  }
+  if (path === "/news" || path === "/calendar") {
+    return mainNav.find((section) => section.to === "/parents");
+  }
+  return undefined;
 }

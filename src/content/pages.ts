@@ -109,6 +109,10 @@ export type PageContent = {
    */
   journeySteps?: JourneyStep[];
   faqItems?: FAQItem[];
+  /** Runtime-only markers used to preserve direct CMS overrides on legacy URLs. */
+  cmsTitleOverride?: boolean;
+  cmsIntroOverride?: boolean;
+  cmsSectionsDirect?: boolean;
 };
 
 /**
@@ -322,6 +326,9 @@ export const pageContent: Record<string, PageContent> = {
       },
     ],
     related: [
+      { label: "Welcome to Honeytots", to: "/our-school/welcome" },
+      { label: "Learning at Honeytots", to: "/learning" },
+      { label: "Our Classes", to: "/learning/early-years" },
       { label: "Photo Gallery", to: "/gallery" },
       { label: "News & Events", to: "/news" },
       { label: "Book a Visit", to: "/book-a-visit" },
@@ -340,6 +347,7 @@ export const pageContent: Record<string, PageContent> = {
       "Choosing the right school is an important decision. This page brings together everything families need to learn about Honeytots, arrange a visit and understand the next steps.",
     heroJourneyLine: true,
     status: "awaiting_confirmation",
+    image: { src: primaryPhoto.src, alt: primaryPhoto.alt },
     journeySteps: admissionsProcess,
     sectionAnchors: [
       { id: "classes", label: "Classes" },
@@ -394,6 +402,7 @@ export const pageContent: Record<string, PageContent> = {
         ],
       },
       {
+        id: "faqs",
         heading: "About these questions",
         body: [
           "The questions and answers below are the ones families most often ask while considering Honeytots. They are written as general guidance for the Phase 1 preview and do not replace the final, signed-off admissions process. When something depends on school confirmation, the panel below each answer says so clearly.",
@@ -689,8 +698,13 @@ export const pageContent: Record<string, PageContent> = {
     title: "News & Events",
     eyebrow: "Parents",
     intro: "Updates, upcoming events and important dates from across the school.",
+    sectionAnchors: [
+      { id: "news", label: "News" },
+      { id: "term-dates", label: "Term dates" },
+    ],
     sections: [
       {
+        id: "news",
         heading: "About school news",
         body: [
           "News is database-driven and will be managed from the school's admin area by trained, approved staff members. The list below shares that same source, so the homepage and this page always show the same stories.",
@@ -698,6 +712,7 @@ export const pageContent: Record<string, PageContent> = {
         ],
       },
       {
+        id: "term-dates",
         heading: "Term dates",
         body: [
           "Term dates, INSET days and planned closures for the current and following session will be published here once confirmed by school leadership. Key dates also appear in the events list on this page.",
@@ -707,6 +722,8 @@ export const pageContent: Record<string, PageContent> = {
       },
     ],
     related: [
+      { label: "Calendar & Events", to: "/calendar" },
+      { label: "Term Dates", to: "/parents/term-dates" },
       { label: "School Day", to: "/parents/school-day" },
       { label: "Parent Information", to: "/parents" },
       { label: "Contact the school", to: "/contact" },
@@ -868,6 +885,85 @@ export const pageContent: Record<string, PageContent> = {
     ],
   },
 };
+
+/**
+ * Useful existing URLs retained after the five-destination navigation merge.
+ * Each view reuses the consolidated CMS page as its source unless that legacy
+ * URL already has its own CMS override. No route or stored CMS entry is removed.
+ */
+export type PageRouteView = {
+  contentPath: string;
+  title: string;
+  sectionIds?: string[];
+};
+
+export const pageRouteViews: Record<string, PageRouteView> = {
+  "/our-school/welcome": { contentPath: "/our-school", title: "Welcome to Honeytots", sectionIds: ["welcome"] },
+  "/our-school/about": { contentPath: "/our-school", title: "About Honeytots", sectionIds: ["about"] },
+  "/our-school/vision-values": { contentPath: "/our-school", title: "Vision, Mission & Values", sectionIds: ["vision-values"] },
+  "/our-school/facilities": { contentPath: "/our-school", title: "Our Facilities", sectionIds: ["facilities"] },
+  "/our-school/staff": { contentPath: "/our-school", title: "Our Staff", sectionIds: ["staff"] },
+  "/our-school/safeguarding": { contentPath: "/our-school", title: "Safeguarding", sectionIds: ["safeguarding"] },
+  "/our-school/policies": { contentPath: "/policies", title: "School Policies" },
+  "/learning": { contentPath: "/our-school", title: "Learning at Honeytots", sectionIds: ["learning"] },
+  "/learning/early-years": { contentPath: "/our-school", title: "Early Years & Nursery", sectionIds: ["classes"] },
+  "/learning/primary": { contentPath: "/our-school", title: "Primary School", sectionIds: ["classes"] },
+  "/learning/curriculum": { contentPath: "/our-school", title: "Curriculum", sectionIds: ["learning"] },
+  "/learning/subjects": { contentPath: "/our-school", title: "Subjects", sectionIds: ["learning"] },
+  "/learning/assessment": { contentPath: "/our-school", title: "Assessment & Progress", sectionIds: ["learning"] },
+  "/learning/enrichment": { contentPath: "/our-school", title: "Learning Experiences", sectionIds: ["activities"] },
+  "/learning/digital-learning": { contentPath: "/our-school", title: "Digital Learning", sectionIds: ["activities"] },
+  "/learning/culture-values": { contentPath: "/our-school", title: "Culture & Values", sectionIds: ["vision-values", "activities"] },
+  "/admissions/entry-guide": { contentPath: "/admissions", title: "Classes Available", sectionIds: ["classes"] },
+  "/admissions/how-to-apply": { contentPath: "/admissions", title: "How to Apply", sectionIds: ["how-to-apply"] },
+  "/admissions/requirements": { contentPath: "/admissions", title: "Admission Requirements", sectionIds: ["requirements"] },
+  "/admissions/fees": { contentPath: "/admissions", title: "School Fees & Enquiries", sectionIds: ["fees"] },
+  "/admissions/faqs": { contentPath: "/admissions", title: "Admissions FAQs", sectionIds: ["faqs"] },
+  "/parents/attendance": { contentPath: "/parents/attendance-wellbeing", title: "Attendance", sectionIds: ["attendance"] },
+  "/parents/health-wellbeing": { contentPath: "/parents/attendance-wellbeing", title: "Health & Wellbeing", sectionIds: ["health"] },
+  "/parents/homework-reading": { contentPath: "/parents/attendance-wellbeing", title: "Homework & Reading", sectionIds: ["homework"] },
+  "/parents/meals": { contentPath: "/parents/school-day", title: "Food & Drink", sectionIds: ["food"] },
+  "/parents/term-dates": { contentPath: "/news", title: "Term Dates", sectionIds: ["term-dates"] },
+  "/calendar": { contentPath: "/news", title: "Calendar & Events" },
+};
+
+function sectionId(section: PageSection): string {
+  return (
+    section.id ??
+    section.heading
+      .toLowerCase()
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+  );
+}
+
+/** Applies a legacy route's focused section view without changing its source record. */
+export function resolvePageRouteView(path: string, content: PageContent): PageContent {
+  const view = pageRouteViews[path];
+  if (!view) return content;
+
+  let sections = content.sections;
+  if (view.sectionIds && !content.cmsSectionsDirect) {
+    const sourceSections = pageContent[view.contentPath]?.sections ?? [];
+    const matchingHeadings = new Set(
+      sourceSections.filter((item) => view.sectionIds?.includes(sectionId(item))).map((item) => item.heading),
+    );
+    sections = content.sections.filter(
+      (item) => view.sectionIds?.includes(sectionId(item)) || matchingHeadings.has(item.heading),
+    );
+  }
+
+  const firstParagraph = sections.flatMap((item) => item.body).find((text) => text.trim().length > 0);
+  const result: PageContent = {
+    ...content,
+    title: content.cmsTitleOverride ? content.title : view.title,
+    intro: content.cmsIntroOverride ? content.intro : firstParagraph ?? content.intro,
+    sections,
+  };
+  if (view.sectionIds && !content.cmsSectionsDirect) delete result.sectionAnchors;
+  return result;
+}
 
 /* Early Years / Primary stage photography, kept for the consolidated Our School
  * page's learning-stage cards (see `stageCardsAfter`). */
