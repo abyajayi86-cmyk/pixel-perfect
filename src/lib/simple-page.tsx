@@ -20,7 +20,6 @@ export function meta(title: string, description: string, path?: string) {
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       ...(path ? [{ property: "og:url", content: siteUrl(path) }] : []),
-      { property: "og:image", content: "/og-image-placeholder.svg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     ...(path ? { links: [{ rel: "canonical" as const, href: siteUrl(path) }] } : {}),

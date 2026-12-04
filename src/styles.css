@@ -28,6 +28,7 @@
 
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: Georgia, "Times New Roman", ui-serif, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -167,6 +168,17 @@
     letter-spacing: -0.022em;
     color: var(--color-navy);
     text-wrap: balance;
+  }
+
+  /* Editorial typography is scoped to inner pages; the homepage stays as-is. */
+  .inner-page h1,
+  .inner-page h2,
+  .inner-page h3,
+  .inner-page h4 {
+    font-family: var(--font-editorial);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.12;
   }
 
   p {
