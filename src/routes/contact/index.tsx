@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ButtonLink } from "@/components/common/Button";
 import { ContactForm } from "@/components/forms/EnquiryForms";
 import { ContactCard } from "@/components/common/ContactCard";
 import { LocationMap } from "@/components/common/LocationSection";
@@ -24,6 +25,11 @@ export const Route = createFileRoute("/contact/")({
           eyebrow="Visit Honeytots"
           title="Where to find us"
           intro="The address above is where you will find us. Open the map for a wider view, or tap Get Directions to start a route."
+          action={
+            <ButtonLink to="/contact/find-us" variant="secondary">
+              Find Us
+            </ButtonLink>
+          }
         />
         <LocationMap className="mt-8" />
       </div>

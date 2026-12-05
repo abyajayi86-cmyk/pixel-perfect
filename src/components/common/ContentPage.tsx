@@ -14,7 +14,13 @@ import { CallToAction } from "./CallToAction";
 import { ButtonLink } from "./Button";
 import { BRAND_VALUES, LEARNING_STAGES } from "@/content/brand";
 import type { FAQItem, JourneyStep } from "@/content/brand";
-import { pageContent, pageRouteViews, pageAwaitingConfirmation, type PageSection } from "@/content/pages";
+import {
+  pageContent,
+  pageRouteViews,
+  pageAwaitingConfirmation,
+  type PageContent,
+  type PageSection,
+} from "@/content/pages";
 import { usePageContent } from "@/lib/cms";
 import { findNavSection, siteUrl, type NavLink } from "@/lib/site-config";
 import type { ColourFamily } from "@/lib/family";

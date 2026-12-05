@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { Field, ImagePicker, inputCls, SaveBar, useSaveEntry } from "@/components/admin/cms-ui";
-import { pageContent, type PageSection } from "@/content/pages";
+import { pageContent, pageRouteViews, type PageSection } from "@/content/pages";
 import { usePageContent } from "@/lib/cms";
 
 export const Route = createFileRoute("/_authenticated/admin/pages")({
@@ -12,8 +12,8 @@ export const Route = createFileRoute("/_authenticated/admin/pages")({
 
 function PagesEditor() {
   const { path } = Route.useSearch();
-  if (path && pageContent[path]) return <PageForm key={path} path={path} />;
-  const groups = Object.keys(pageContent).sort();
+  if (path && (pageContent[path] || pageRouteViews[path])) return <PageForm key={path} path={path} />;
+  const groups = [...new Set([...Object.keys(pageContent), ...Object.keys(pageRouteViews)])].sort();
   return (
     <div>
       <h2 className="text-2xl">Choose a page to edit</h2>
@@ -21,7 +21,7 @@ function PagesEditor() {
         {groups.map((p) => (
           <li key={p}>
             <Link to="/admin/pages" search={{ path: p }} className="card-surface block p-4 hover:shadow-md">
-              <strong>{pageContent[p]!.title}</strong>
+              <strong>{pageContent[p]?.title ?? pageRouteViews[p]?.title ?? p}</strong>
               <span className="block text-sm text-muted-foreground">{p}</span>
             </Link>
           </li>
@@ -31,24 +31,26 @@ function PagesEditor() {
   );
 }
 
-type SectionForm = { heading: string; text: string; list: string };
+type SectionForm = { id?: string; heading: string; text: string; list: string };
 
 function PageForm({ path }: { path: string }) {
-  const page = usePageContent(path)!;
+  const page = usePageContent(path);
   const { save, reset, saving } = useSaveEntry();
-  const [title, setTitle] = useState(page.title);
-  const [intro, setIntro] = useState(page.intro);
-  const [image, setImage] = useState(page.image?.src ?? "");
-  const [alt, setAlt] = useState(page.image?.alt ?? "");
+  const [title, setTitle] = useState(page?.title ?? "");
+  const [intro, setIntro] = useState(page?.intro ?? "");
+  const [image, setImage] = useState(page?.image?.src ?? "");
+  const [alt, setAlt] = useState(page?.image?.alt ?? "");
   const [sections, setSections] = useState<SectionForm[]>(
-    page.sections.map((s) => ({ heading: s.heading, text: s.body.join("\n\n"), list: (s.list ?? []).join("\n") })),
+    page?.sections.map((s) => ({ ...(s.id ? { id: s.id } : {}), heading: s.heading, text: s.body.join("\n\n"), list: (s.list ?? []).join("\n") })) ?? [],
   );
   const upd = (i: number, patch: Partial<SectionForm>) => setSections(sections.map((s, j) => (j === i ? { ...s, ...patch } : s)));
+
+  if (!page) return null;
 
   function onSave() {
     const out: PageSection[] = sections.map((s) => {
       const list = s.list.split("\n").map((l) => l.trim()).filter(Boolean);
-      return { heading: s.heading, body: s.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean), ...(list.length ? { list } : {}) };
+      return { ...(s.id ? { id: s.id } : {}), heading: s.heading, body: s.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean), ...(list.length ? { list } : {}) };
     });
     save(`page:${path}`, { title, intro, sections: out, ...(image ? { image: { src: image, alt } } : {}) });
   }
