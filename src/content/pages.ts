@@ -402,7 +402,7 @@ export const pageContent: Record<string, PageContent> = {
         ],
       },
       {
-        id: "faqs",
+        id: "faq-intro",
         heading: "About these questions",
         body: [
           "The questions and answers below are the ones families most often ask while considering Honeytots. They are written as general guidance for the Phase 1 preview and do not replace the final, signed-off admissions process. When something depends on school confirmation, the panel below each answer says so clearly.",
@@ -918,7 +918,7 @@ export const pageRouteViews: Record<string, PageRouteView> = {
   "/admissions/how-to-apply": { contentPath: "/admissions", title: "How to Apply", sectionIds: ["how-to-apply"] },
   "/admissions/requirements": { contentPath: "/admissions", title: "Admission Requirements", sectionIds: ["requirements"] },
   "/admissions/fees": { contentPath: "/admissions", title: "School Fees & Enquiries", sectionIds: ["fees"] },
-  "/admissions/faqs": { contentPath: "/admissions", title: "Admissions FAQs", sectionIds: ["faqs"] },
+  "/admissions/faqs": { contentPath: "/admissions", title: "Admissions FAQs", sectionIds: ["faq-intro"] },
   "/parents/attendance": { contentPath: "/parents/attendance-wellbeing", title: "Attendance", sectionIds: ["attendance"] },
   "/parents/health-wellbeing": { contentPath: "/parents/attendance-wellbeing", title: "Health & Wellbeing", sectionIds: ["health"] },
   "/parents/homework-reading": { contentPath: "/parents/attendance-wellbeing", title: "Homework & Reading", sectionIds: ["homework"] },
